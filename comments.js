@@ -12,6 +12,8 @@
     messagingSenderId: '452540758075',
     appId: '1:452540758075:web:7634d92465aa70e69d041e'
   };
+  // reCAPTCHA Enterprise site key used by Firebase App Check (public by design).
+  var RECAPTCHA_SITE_KEY = '6LelWSIuAAAAAOwvEMN2zMOKNuH0dorZaAudQM-9';
   var FB_VER = '10.14.1';
   var COLLECTION = 'comments';
   var REPLIES = 'replies';
@@ -463,6 +465,12 @@
     Promise.all(jobs).then(function(r){
       stats = { counts: r.slice(0, 5), comments: r[5] };
       renderStats();
+      // Let the page header show the same rating summary.
+      var tot = stats.counts.reduce(function(a, b){ return a + b; }, 0);
+      var sm = stats.counts.reduce(function(a, c, i){ return a + c * (i + 1); }, 0);
+      try{
+        window.dispatchEvent(new CustomEvent('valo-rating', { detail: { total: tot, avg: tot ? sm / tot : 0 } }));
+      }catch(e){}
     }).catch(function(){});
   }
   function scheduleStats(){
@@ -913,9 +921,19 @@
     return Promise.all([
       import(base + 'firebase-app.js'),
       import(base + 'firebase-auth.js'),
-      import(base + 'firebase-firestore.js')
+      import(base + 'firebase-firestore.js'),
+      import(base + 'firebase-app-check.js').catch(function(){ return null; })
     ]).then(function(mods){
       var app = mods[0].initializeApp(FIREBASE_CONFIG);
+      // App Check must start before Auth/Firestore are used; if it fails the site keeps working (not enforced yet).
+      if(mods[3]){
+        try{
+          mods[3].initializeAppCheck(app, {
+            provider: new mods[3].ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+            isTokenAutoRefreshEnabled: true
+          });
+        }catch(e){}
+      }
       var a = mods[1];
       var f = mods[2];
       fb = {
@@ -1021,4 +1039,8 @@
   } else {
     start();
   }
+
+  // Also start shortly after the page has loaded so the header rating summary can appear without scrolling.
+  function startSoon(){ setTimeout(start, 1200); }
+  if(document.readyState === 'complete'){ startSoon(); } else { window.addEventListener('load', startSoon); }
 })();
