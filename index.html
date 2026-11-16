@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://wsrv.nl https://media.valorant-api.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com https://api.github.com https://countapi.mileshilliard.com https://ntfy.sh https://valorant-api.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="valo-title">Valo Shop — شوب Valorant من موبايلك</title>
 <meta id="valo-desc" name="description" content="Valo Shop بيوريك الشوب اليومي والباندلات والنايت ماركت والرانك من غير ما تفتح اللعبة.">
@@ -13,59 +15,49 @@
 <body>
 <div dir="rtl" lang="ar" id="valo-shop-page">
 <style>
-#valo-shop-page{--bg:#0A0C0F;--bg-2:#12151A;--surface:#171B21;--surface-2:#1E232B;--line:#262C35;--red:#FA4454;--gold:#ECC97B;--ice:#7FE3E0;--text:#EDF0F4;--muted:#8B93A1;--muted-2:#5C6472;background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;line-height:1.8;overflow-x:hidden}
+#valo-shop-page{--bg:#0B0D10;--bg-2:#111419;--surface:#171B21;--surface-2:#1E232B;--line:#262C35;--red:#FA4454;--gold:#ECC97B;--ice:#7FE3E0;--text:#EDF0F4;--muted:#939BA8;--muted-2:#5C6472;background:var(--bg);color:var(--text);font-family:'Cairo',sans-serif;line-height:1.8;overflow-x:hidden}
 #valo-shop-page[dir=ltr]{font-family:'Inter',sans-serif}
 #valo-shop-page *{box-sizing:border-box}
 #valo-shop-page a{color:inherit;text-decoration:none}
-#valo-shop-page ul{list-style:none;margin:0;padding:0}
-#valo-shop-page .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-#valo-shop-page section{padding:64px 0;border-top:1px solid var(--line);position:relative}
+#valo-shop-page .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+#valo-shop-page section{padding:72px 0;border-top:1px solid var(--line);position:relative}
 #valo-shop-page .section-head{max-width:560px;margin-bottom:32px}
-#valo-shop-page .section-head h2,#valo-shop-page h2{font-size:clamp(26px,4vw,38px);font-weight:900;line-height:1.3;margin:2px 0 8px}
+#valo-shop-page h2{font-size:clamp(26px,4vw,36px);font-weight:900;line-height:1.3;margin:0 0 8px}
 #valo-shop-page .section-head p,#valo-shop-page .mut{color:var(--muted);font-size:15.5px;margin:0}
-#valo-shop-page .tag{color:var(--red);font-weight:700;font-size:13.5px;display:block}
+#valo-shop-page #comments .tag{display:none}
 #valo-shop-page .lang-switch{position:fixed;top:14px;inset-inline-end:14px;z-index:950;display:flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px}
 #valo-shop-page .lang-switch button{all:unset;cursor:pointer;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:800;color:var(--muted)}
-#valo-shop-page .lang-switch button.active{background:var(--red);color:#0A0C0F}
-#valo-shop-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 28px;font-family:inherit;font-weight:900;font-size:17px;border:none;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .2s,box-shadow .2s}
+#valo-shop-page .lang-switch button.active{background:var(--red);color:#0B0D10}
+#valo-shop-page .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;font-family:inherit;font-weight:900;font-size:17px;border:none;cursor:pointer;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:background .2s}
 #valo-shop-page[dir=ltr] .btn{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
-#valo-shop-page .btn-primary{background:var(--red);color:#0A0C0F}
-#valo-shop-page .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(250,68,84,.35)}
-#valo-shop-page .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+#valo-shop-page .btn-primary{background:var(--red);color:#0B0D10}
+#valo-shop-page .btn-primary:hover{background:#ff6573}
 #valo-shop-page a:focus-visible,#valo-shop-page button:focus-visible,#valo-shop-page summary:focus-visible{outline:2px solid var(--red);outline-offset:3px}
-#valo-shop-page .hero{border-top:0;padding:84px 0 56px;background:radial-gradient(ellipse 800px 450px at 85% -10%,rgba(250,68,84,.18),transparent 60%),linear-gradient(180deg,#0A0C0F,#0D1014)}
-#valo-shop-page .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
-#valo-shop-page .hero h1{font-weight:900;font-size:clamp(34px,6vw,60px);line-height:1.2;margin:6px 0 14px}
+#valo-shop-page .hero{border-top:0;padding:88px 0 64px}
+#valo-shop-page .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+#valo-shop-page .hero h1{font-weight:900;font-size:clamp(34px,5.6vw,56px);line-height:1.25;margin:0 0 16px}
 #valo-shop-page .acc{color:var(--red)}
-#valo-shop-page .hero .lead{color:var(--muted);font-size:18px;max-width:500px;margin:0 0 24px}
-#valo-shop-page .meta{color:var(--muted);font-size:13.5px;margin-top:10px}
-#valo-shop-page .rate{display:none;align-items:center;gap:8px;margin-top:12px;font-size:14.5px}
+#valo-shop-page .hero .lead{color:var(--muted);font-size:18px;max-width:480px;margin:0 0 26px}
+#valo-shop-page .meta{color:var(--muted);font-size:14px;margin-top:12px}
+#valo-shop-page .meta+.meta{margin-top:0}
+#valo-shop-page .rate{display:none;align-items:center;gap:8px;margin-top:10px;font-size:14.5px}
 #valo-shop-page .rate.show{display:flex}
 #valo-shop-page .gold{color:var(--gold);letter-spacing:2px}
-#valo-shop-page .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-#valo-shop-page .chip{background:var(--surface);border:1px solid var(--line);padding:4px 12px;font-size:13px}
-#valo-shop-page .chip::before{content:"✓ ";color:var(--ice);font-weight:900}
 #valo-shop-page .hero-visual{display:flex;justify-content:center}
-#valo-shop-page .frame{border:6px solid #1c2129;border-radius:28px;overflow:hidden;background:#000;box-shadow:0 24px 50px rgba(0,0,0,.5)}
+#valo-shop-page .frame{border:5px solid #1c2129;border-radius:26px;overflow:hidden;background:#000}
 #valo-shop-page .frame img{display:block;width:100%;height:auto}
-#valo-shop-page .gallery{background:var(--bg-2)}
-#valo-shop-page .shots{display:flex;gap:18px;overflow-x:auto;padding:4px 20px 12px;scroll-snap-type:x mandatory}
-#valo-shop-page .shot{flex:none;width:200px;scroll-snap-align:start}
-#valo-shop-page .shot .cap{text-align:center;font-weight:700;font-size:14.5px;margin-top:10px}
-#valo-shop-page .feat{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
-#valo-shop-page .feat:last-child{border-bottom:1px solid var(--line)}
-#valo-shop-page .feat b{display:block;font-size:18px}
-#valo-shop-page .ico{flex:none;width:46px;height:46px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
-#valo-shop-page .ico svg{width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#valo-shop-page .fx-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+#valo-shop-page .fx{display:flex;gap:20px;align-items:center;padding:24px 0;border-top:1px solid var(--line)}
+#valo-shop-page .fx .frame{flex:none;width:118px}
+#valo-shop-page .fx h3{font-size:19px;font-weight:800;margin:0 0 4px}
 #valo-shop-page .dl{background:var(--bg-2)}
-#valo-shop-page .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-#valo-shop-page .card{background:var(--surface);border:1px solid var(--line);padding:22px}
-#valo-shop-page .row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+#valo-shop-page .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+#valo-shop-page .card{background:var(--surface);border:1px solid var(--line);padding:24px}
+#valo-shop-page .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 #valo-shop-page .row span{color:var(--muted)}
 #valo-shop-page .hash{direction:ltr;text-align:left;font-family:monospace;font-size:12px;background:var(--bg);border:1px solid var(--line);padding:8px 10px;color:var(--ice);word-break:break-all;margin:6px 0 10px}
-#valo-shop-page .lnk{display:block;color:var(--ice);font-weight:700;font-size:14.5px;padding:4px 0}
-#valo-shop-page .step{display:flex;gap:12px;align-items:flex-start;padding:7px 0;color:var(--muted);font-size:15px}
-#valo-shop-page .num{flex:none;width:26px;height:26px;background:var(--red);color:#0A0C0F;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:14px}
+#valo-shop-page .step{display:flex;gap:14px;align-items:flex-start;padding:8px 0;color:var(--muted);font-size:15px}
+#valo-shop-page .num{flex:none;width:24px;font-weight:900;color:var(--red);font-size:17px;line-height:1.6}
 #valo-shop-page details{border-top:1px solid var(--line)}
 #valo-shop-page details:last-of-type{border-bottom:1px solid var(--line)}
 #valo-shop-page summary{cursor:pointer;padding:18px 0;font-weight:800;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
@@ -75,15 +67,14 @@
 #valo-shop-page details p{margin:0 0 18px;color:var(--muted);font-size:15px}
 #valo-shop-page .old-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:14px;border-top:1px solid var(--line)}
 #valo-shop-page .old-row a{color:var(--ice);font-weight:700}
-#valo-shop-page footer{padding:32px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
-#valo-shop-page .modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:20px}
+#valo-shop-page footer{padding:32px 0;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+#valo-shop-page .modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:20px}
 #valo-shop-page .modal.show{display:flex}
-#valo-shop-page .modal-box{background:var(--surface);border:1px solid var(--red);max-width:400px;width:100%;padding:28px;text-align:center}
+#valo-shop-page .modal-box{background:var(--surface);border:1px solid var(--line);max-width:400px;width:100%;padding:28px}
 #valo-shop-page .modal-box h3{font-size:22px;font-weight:900;margin:0 0 8px}
-#valo-shop-page .modal-box .gold{font-size:28px;display:block;margin-bottom:6px}
-#valo-shop-page .modal-box .btn{width:100%;margin-top:16px}
-#valo-shop-page .modal-box button.later{all:unset;cursor:pointer;color:var(--muted);font-size:14px;margin-top:12px;display:inline-block}
-@media(max-width:860px){#valo-shop-page .hero-grid,#valo-shop-page .dl-grid{grid-template-columns:1fr}#valo-shop-page .hero{text-align:center;padding:72px 0 44px}#valo-shop-page .hero-visual{order:-1}#valo-shop-page .hero .lead{margin-inline:auto}#valo-shop-page .hero .btn{width:100%}#valo-shop-page .rate,#valo-shop-page .chips{justify-content:center}#valo-shop-page section{padding:48px 0}}
+#valo-shop-page .modal-box .btn{width:100%;margin-top:18px}
+#valo-shop-page .modal-box button.later{all:unset;cursor:pointer;color:var(--muted);font-size:14px;margin-top:12px;display:block;text-align:center}
+@media(max-width:860px){#valo-shop-page .hero-grid,#valo-shop-page .dl-grid,#valo-shop-page .fx-grid{grid-template-columns:1fr}#valo-shop-page .hero{padding:72px 0 48px}#valo-shop-page .hero-visual{order:-1;justify-content:flex-start}#valo-shop-page .hero .btn{width:100%}#valo-shop-page section{padding:52px 0}}
 @media(prefers-reduced-motion:reduce){#valo-shop-page *{transition:none!important}}
 </style>
 
@@ -91,37 +82,29 @@
 
 <section class="hero" id="top"><div class="wrap hero-grid">
   <div>
-    <span class="tag" data-i="eyebrow"></span>
     <h1 data-i="h1"></h1>
     <p class="lead" data-i="lead"></p>
     <a class="btn btn-primary" data-dl href="https://github.com/eng-mohammednasr/Valo-Shop/releases/latest/download/valoshop.apk" data-i="dl"></a>
+    <div class="meta" data-i="trust"></div>
     <div class="meta" id="v-meta"></div>
-    <div class="meta" id="h-stats" style="margin-top:2px"></div>
+    <div class="meta" id="h-stats"></div>
     <a class="rate" id="hero-rate" href="#comments"><span class="gold">★★★★★</span><b id="hr-avg"></b><span id="hr-cnt" style="color:var(--muted)"></span></a>
-    <div class="chips"><span class="chip" data-i="t1"></span><span class="chip" data-i="t2"></span><span class="chip" data-i="t3"></span></div>
   </div>
-  <div class="hero-visual"><div class="frame" style="width:220px"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fhome.png&amp;w=440&amp;q=80&amp;output=webp" onerror="this.onerror=null;this.src='images/home.png'" alt="Valo Shop" width="220" height="489" fetchpriority="high" decoding="async"></div></div>
+  <div class="hero-visual"><div class="frame" style="width:210px"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fhome.png&amp;w=420&amp;q=80&amp;output=webp" onerror="this.onerror=null;this.src='images/home.png'" alt="Valo Shop" width="210" height="467" fetchpriority="high" decoding="async"></div></div>
 </div></section>
 
-<section class="gallery" id="gallery">
-  <div class="wrap"><div class="section-head"><span class="tag" data-i="shots_tag"></span><h2 data-i="shots_h"></h2></div></div>
-  <div class="shots">
-    <div class="shot"><div class="frame"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fshop.png&amp;w=400&amp;q=75&amp;output=webp" onerror="this.onerror=null;this.src='images/shop.png'" alt="" width="200" height="445" loading="lazy" decoding="async"></div><div class="cap" data-i="c1"></div></div>
-    <div class="shot"><div class="frame"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fprofile.gif&amp;w=400&amp;q=70&amp;n=-1&amp;output=webp" onerror="this.onerror=null;this.src='images/profile.gif'" alt="" width="200" height="445" loading="lazy" decoding="async"></div><div class="cap" data-i="c2"></div></div>
-    <div class="shot"><div class="frame"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fmatches.png&amp;w=400&amp;q=75&amp;output=webp" onerror="this.onerror=null;this.src='images/matches.png'" alt="" width="200" height="445" loading="lazy" decoding="async"></div><div class="cap" data-i="c3"></div></div>
-    <div class="shot"><div class="frame"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fwishlist.png&amp;w=400&amp;q=75&amp;output=webp" onerror="this.onerror=null;this.src='images/wishlist.png'" alt="" width="200" height="445" loading="lazy" decoding="async"></div><div class="cap" data-i="c4"></div></div>
-  </div>
-</section>
-
 <section id="features"><div class="wrap">
-  <div class="section-head"><span class="tag" data-i="f_tag"></span><h2 data-i="f_h"></h2></div>
-  <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 6h15l-2 9H8zM6 6L5 3H2M9 20h.01M18 20h.01"/></svg></div><div><b data-i="f1h"></b><p class="mut" data-i="f1p"></p></div></div>
-  <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7c-2-4-6-4-6-1s4 1 6 1zM12 7c2-4 6-4 6-1s-4 1-6 1z"/></svg></div><div><b data-i="f2h"></b><p class="mut" data-i="f2p"></p></div></div>
-  <div class="feat"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg></div><div><b data-i="f3h"></b><p class="mut" data-i="f3p"></p></div></div>
+  <div class="section-head"><h2 data-i="f_h"></h2></div>
+  <div class="fx-grid">
+    <div class="fx"><div class="frame"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fshop.png&amp;w=240&amp;q=75&amp;output=webp" onerror="this.onerror=null;this.src='images/shop.png'" alt="" width="108" height="240" loading="lazy" decoding="async"></div><div><h3 data-i="f1h"></h3><p class="mut" data-i="f1p"></p></div></div>
+    <div class="fx"><div class="frame"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fwishlist.png&amp;w=240&amp;q=75&amp;output=webp" onerror="this.onerror=null;this.src='images/wishlist.png'" alt="" width="108" height="240" loading="lazy" decoding="async"></div><div><h3 data-i="f2h"></h3><p class="mut" data-i="f2p"></p></div></div>
+    <div class="fx"><div class="frame"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fprofile.gif&amp;w=240&amp;q=70&amp;n=-1&amp;output=webp" onerror="this.onerror=null;this.src='images/profile.gif'" alt="" width="108" height="240" loading="lazy" decoding="async"></div><div><h3 data-i="f3h"></h3><p class="mut" data-i="f3p"></p></div></div>
+    <div class="fx"><div class="frame"><img src="https://wsrv.nl/?url=https%3A%2F%2Feng-mohammednasr.github.io%2FValo-Shop%2Fimages%2Fmatches.png&amp;w=240&amp;q=75&amp;output=webp" onerror="this.onerror=null;this.src='images/matches.png'" alt="" width="108" height="240" loading="lazy" decoding="async"></div><div><h3 data-i="f4h"></h3><p class="mut" data-i="f4p"></p></div></div>
+  </div>
 </div></section>
 
 <section class="dl" id="download"><div class="wrap">
-  <div class="section-head"><span class="tag" data-i="d_tag"></span><h2 data-i="d_h"></h2></div>
+  <div class="section-head"><h2 data-i="d_h"></h2></div>
   <div class="dl-grid">
     <div class="card">
       <a class="btn btn-primary" data-dl href="https://github.com/eng-mohammednasr/Valo-Shop/releases/latest/download/valoshop.apk" style="width:100%;margin-bottom:10px" data-i="dl"></a>
@@ -131,31 +114,31 @@
       <div class="row"><span data-i="d_vis"></span><b id="d-vis">…</b></div>
       <div class="mut" style="font-size:13.5px;margin-top:12px" data-i="d_sha"></div>
       <div class="hash" id="d-sha">…</div>
-      <p class="mut" style="font-size:13px;margin-top:8px" data-i="d_pp"></p>
+      <p class="mut" style="font-size:13px;margin:8px 0 0" data-i="d_pp"></p>
     </div>
     <div>
-      <div style="font-weight:900;font-size:18px" data-i="steps_h"></div>
+      <div style="font-weight:900;font-size:18px;margin-bottom:4px" data-i="steps_h"></div>
       <div class="step"><span class="num">1</span><span data-i="s1"></span></div>
       <div class="step"><span class="num">2</span><span data-i="s2"></span></div>
       <div class="step"><span class="num">3</span><span data-i="s3"></span></div>
       <div class="step"><span class="num">4</span><span data-i="s4"></span></div>
-      <details style="margin-top:14px"><summary data-i="old"></summary><div id="old-list"></div></details>
+      <details style="margin-top:16px"><summary data-i="old"></summary><div id="old-list"></div></details>
     </div>
   </div>
 </div></section>
 
 <section id="faq"><div class="wrap">
-  <div class="section-head"><span class="tag" data-i="faq_tag"></span><h2 data-i="faq_h"></h2></div>
+  <div class="section-head"><h2 data-i="faq_h"></h2></div>
   <details><summary data-i="q1"></summary><p data-i="a1"></p></details>
   <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
   <details><summary data-i="q3"></summary><p data-i="a3"></p></details>
   <details><summary data-i="q4"></summary><p data-i="a4"></p></details>
 </div></section>
 
-<footer><div class="wrap"><p style="margin:0 0 6px" data-i="foot"></p>© <span id="yr"></span> Valo Shop · Eng/Mohammed Nasr · <a href="https://www.facebook.com/share/1YQLvj9e7P/" target="_blank" rel="noopener" style="color:var(--ice)">Facebook</a></div></footer>
+<footer><div class="wrap"><p style="margin:0 0 6px" data-i="foot"></p>© <span id="yr"></span> Valo Shop · Eng/Mohammed Nasr · <a href="https://www.facebook.com/share/1YQLvj9e7P/" target="_blank" rel="noopener noreferrer" style="color:var(--ice)">Facebook</a></div></footer>
 
 <div class="modal" id="dl-modal" role="dialog" aria-modal="true" aria-labelledby="m-h"><div class="modal-box">
-  <span class="gold">★★★★★</span><h3 id="m-h" data-i="m_h"></h3><p class="mut" data-i="m_p"></p>
+  <h3 id="m-h" data-i="m_h"></h3><p class="mut" data-i="m_p"></p>
   <button type="button" class="btn btn-primary" id="m-go" data-i="m_go"></button><button type="button" class="later" id="m-later" data-i="m_later"></button>
 </div></div>
 </div>
@@ -165,29 +148,27 @@
   var root=document.getElementById('valo-shop-page'),LK='valo-shop-lang-choice',OWNER='eng-mohammednasr/Valo-Shop',lang='ar',rels=null,rating=null,st={d:null,v:null};
   var D={ar:{
     title:'Valo Shop — شوب Valorant من موبايلك',locale:'ar-EG',
-    eyebrow:'تطبيق أندرويد غير رسمي',h1:'شوف شوب <span class="acc">Valorant</span> من موبايلك، من غير ما تفتح اللعبة',lead:'الشوب اليومي، الباندلات، النايت ماركت والرانك. كله في مكان واحد وسريع.',dl:'تحميل APK',meta:'الإصدار {v} · {s}',hd:'تحميل',hv:'زيارة',t1:'مبيطلبش باسورد',t2:'مفتوح المصدر',t3:'مجاني',
-    shots_tag:'لقطات من التطبيق',shots_h:'شكل التطبيق من جوه',c1:'الشوب اليومي',c2:'الرانك والرصيد',c3:'سجل الماتشات',c4:'المفضلة',
-    f_tag:'المميزات',f_h:'ليه Valo Shop؟',f1h:'الشوب اليومي لحظة بلحظة',f1p:'شوف السكنات من غير ما تفتح اللعبة، وتنبيه لما يظهر سكن مفضل.',f2h:'الباندلات والنايت ماركت',f2p:'العروض والخصومات وتفاصيل الأسعار قبل ما تشتري.',f3h:'تتبع الرانك',f3p:'رتبتك وتقدمك بسهولة.',
-    d_tag:'التحميل',d_h:'جاهز تحمّل؟',d_ver:'الإصدار',d_size:'الحجم',d_dls:'عدد التحميلات',d_vis:'زيارات الموقع',d_sha:'بصمة الملف (SHA-256) للتأكد إنه سليم:',d_pp:'لو ظهر تحذير Play Protect فده عادي لأي ملف من خارج جوجل بلاي. متقفلش الحماية، وتأكد إن الملف من الموقع ده وإن البصمة مطابقة.',
+    h1:'شوف شوب <span class="acc">Valorant</span> من موبايلك، من غير ما تفتح اللعبة',lead:'سكنات النهاردة، الباندلات، النايت ماركت والرانك. كله في تطبيق واحد سريع.',dl:'تحميل APK',trust:'تطبيق غير رسمي · مبيطلبش باسورد · مجاني',meta:'الإصدار {v} · {s}',hd:'تحميل',hv:'زيارة',
+    f_h:'اللي هتلاقيه في التطبيق',f1h:'الشوب اليومي',f1p:'سكنات النهاردة والباندلات والنايت ماركت من غير ما تفتح اللعبة.',f2h:'المفضلة',f2p:'ضيف السكنات اللي نفسك فيها، وهيجيلك تنبيه أول ما تظهر في الشوب.',f3h:'الرانك والرصيد',f3p:'رتبتك وتقدمك ورصيدك في شاشة واحدة.',f4h:'سجل الماتشات',f4p:'نتايج آخر جولاتك بالتفصيل.',
+    d_h:'التحميل',d_ver:'الإصدار',d_size:'الحجم',d_dls:'عدد التحميلات',d_vis:'زيارات الموقع',d_sha:'بصمة الملف (SHA-256) للتأكد إنه سليم:',d_pp:'لو ظهر تحذير Play Protect فده عادي لأي ملف من خارج جوجل بلاي. متقفلش الحماية، وتأكد إن الملف من الموقع ده وإن البصمة مطابقة.',
     steps_h:'خطوات التثبيت',s1:'حمّل ملف الـ APK',s2:'فعّل "مصادر غير معروفة" من الإعدادات',s3:'ثبّت التطبيق وافتحه',s4:'سجّل حسابك وابدأ المتابعة',old:'الإصدارات السابقة',oldnone:'مفيش إصدارات سابقة.',get:'تحميل',
-    faq_tag:'أسئلة شائعة',faq_h:'لسه محتاج تعرف حاجة؟',q1:'هل التطبيق آمن؟',a1:'مبيطلبش باسورد حسابك في Valorant، وبيعرض بيانات الشوب بس.',q2:'ليه بيظهر تحذير وقت التثبيت؟',a2:'لأنه ملف من خارج جوجل بلاي. اتأكد من مصدر الملف وبصمته ومتقفلش Play Protect.',q3:'هل التطبيق مجاني؟',a3:'أيوه، مجاني بالكامل ومفيش اشتراكات.',q4:'ليه مش على جوجل بلاي؟',a4:'لأنه تطبيق غير رسمي، فبيتحمّل كملف APK مباشر.',
+    faq_h:'أسئلة شائعة',q1:'هل التطبيق آمن؟',a1:'مبيطلبش باسورد حسابك في Valorant، وبيعرض بيانات الشوب بس.',q2:'ليه بيظهر تحذير وقت التثبيت؟',a2:'لأنه ملف من خارج جوجل بلاي. اتأكد من مصدر الملف وبصمته ومتقفلش Play Protect.',q3:'هل التطبيق مجاني؟',a3:'أيوه، مجاني بالكامل ومفيش اشتراكات.',q4:'ليه مش على جوجل بلاي؟',a4:'لأنه تطبيق غير رسمي، فبيتحمّل كملف APK مباشر.',
     foot:'Valo Shop تطبيق غير رسمي وغير تابع لشركة Riot Games. أي أسماء أو صور خاصة بلعبة Valorant مملوكة لأصحابها.',
     m_h:'شكرًا إنك حمّلت Valo Shop',m_p:'ممكن تقيّم التطبيق وتكتب تعليقك؟ بياخد دقيقة ويفرق معانا.',m_go:'قيّم واكتب تعليق',m_later:'بعدين',rc:'{n} تقييم'},
   en:{
     title:'Valo Shop — Your Valorant store on your phone',locale:'en-US',
-    eyebrow:'Unofficial Android app',h1:'See your <span class="acc">Valorant</span> store on your phone, without opening the game',lead:'Daily shop, bundles, Night Market and rank. All in one fast place.',dl:'Download APK',meta:'Version {v} · {s}',hd:'downloads',hv:'visits',t1:'No password needed',t2:'Open source',t3:'Free',
-    shots_tag:'App screenshots',shots_h:'What the app looks like',c1:'Daily Shop',c2:'Rank & Balance',c3:'Match History',c4:'Wishlist',
-    f_tag:'Features',f_h:'Why Valo Shop?',f1h:"Today's shop, in real time",f1p:'See skins without opening the game, and get alerted when a wishlist skin appears.',f2h:'Bundles & Night Market',f2p:'Offers, discounts and full pricing before you buy.',f3h:'Rank tracking',f3p:'Your rank and progress at a glance.',
-    d_tag:'Download',d_h:'Ready to download?',d_ver:'Version',d_size:'Size',d_dls:'Downloads',d_vis:'Site visits',d_sha:'File fingerprint (SHA-256) to check it is intact:',d_pp:'A Play Protect warning is normal for any file from outside Google Play. Do not turn protection off; make sure the file came from this site and the fingerprint matches.',
+    h1:'See your <span class="acc">Valorant</span> store on your phone, without opening the game',lead:"Today's skins, bundles, Night Market and rank. All in one fast app.",dl:'Download APK',trust:'Unofficial app · No password needed · Free',meta:'Version {v} · {s}',hd:'downloads',hv:'visits',
+    f_h:"What's inside the app",f1h:'Daily Shop',f1p:"Today's skins, bundles and the Night Market without opening the game.",f2h:'Wishlist',f2p:'Add the skins you want and get alerted as soon as they show up in the shop.',f3h:'Rank & Balance',f3p:'Your rank, progress and balance on one screen.',f4h:'Match History',f4p:'Detailed results of your recent games.',
+    d_h:'Download',d_ver:'Version',d_size:'Size',d_dls:'Downloads',d_vis:'Site visits',d_sha:'File fingerprint (SHA-256) to check it is intact:',d_pp:'A Play Protect warning is normal for any file from outside Google Play. Do not turn protection off; make sure the file came from this site and the fingerprint matches.',
     steps_h:'How to install',s1:'Download the APK file',s2:'Enable "Unknown sources" in settings',s3:'Install the app and open it',s4:'Sign in and start tracking',old:'Previous versions',oldnone:'No previous versions.',get:'Download',
-    faq_tag:'FAQ',faq_h:'Still have questions?',q1:'Is the app safe?',a1:'It never asks for your Valorant password and only displays store data.',q2:'Why do I see a warning when installing?',a2:'Because it is a file from outside Google Play. Check the file source and fingerprint, and keep Play Protect on.',q3:'Is the app free?',a3:'Yes, completely free with no subscriptions.',q4:"Why isn't it on Google Play?",a4:'It is an unofficial app, so it is distributed as a direct APK.',
+    faq_h:'FAQ',q1:'Is the app safe?',a1:'It never asks for your Valorant password and only displays store data.',q2:'Why do I see a warning when installing?',a2:'Because it is a file from outside Google Play. Check the file source and fingerprint, and keep Play Protect on.',q3:'Is the app free?',a3:'Yes, completely free with no subscriptions.',q4:"Why isn't it on Google Play?",a4:'It is an unofficial app, so it is distributed as a direct APK.',
     foot:'Valo Shop is an unofficial app, not affiliated with Riot Games. Any Valorant names or images belong to their owners.',
     m_h:'Thanks for downloading Valo Shop',m_p:'Could you rate the app and leave a comment? It takes a minute and helps us a lot.',m_go:'Rate & comment',m_later:'Later',rc:'{n} ratings'}};
   function T(k){return D[lang][k]||''}
   function $(i){return document.getElementById(i)}
   function fmt(n){try{return Number(n).toLocaleString(T('locale'))}catch(e){return n}}
   function mb(b){return (b/1048576).toFixed(1).replace(/\.0$/,'')+' MB'}
-  function hs(){var p=[];if(st.d!=null)p.push('📥 '+fmt(st.d)+' '+T('hd'));if(st.v!=null)p.push('👀 '+fmt(st.v)+' '+T('hv'));$('h-stats').textContent=p.join(' · ')}
+  function hs(){var p=[];if(st.d!=null)p.push(fmt(st.d)+' '+T('hd'));if(st.v!=null)p.push(fmt(st.v)+' '+T('hv'));$('h-stats').textContent=p.join(' · ')}
 
   function render(){
     var a=rels&&rels[0]&&(rels[0].assets||[]).filter(function(x){return x.name==='valoshop.apk'})[0];
@@ -197,7 +178,7 @@
     $('d-sha').textContent=a?((a.digest||'').replace('sha256:','')||'—'):'…';
     if(rels){var tot=0;rels.forEach(function(r){(r.assets||[]).forEach(function(x){if(x.name==='valoshop.apk')tot+=x.download_count||0})});st.d=tot;$('d-dls').textContent=fmt(tot);
       var L=$('old-list');L.innerHTML='';var olds=rels.slice(1).filter(function(r){return (r.assets||[]).some(function(x){return x.name==='valoshop.apk'})});
-      if(!olds.length){L.innerHTML='<p class="mut" style="margin:0 0 14px">'+T('oldnone')+'</p>'}
+      if(!olds.length){var e=document.createElement('p');e.className='mut';e.style.margin='0 0 14px';e.textContent=T('oldnone');L.appendChild(e)}
       olds.forEach(function(r){var x=r.assets.filter(function(y){return y.name==='valoshop.apk'})[0],row=document.createElement('div'),s=document.createElement('span'),l=document.createElement('a');row.className='old-row';s.textContent=(r.tag_name||'')+' · '+mb(x.size);l.href=x.browser_download_url;l.textContent=T('get');row.appendChild(s);row.appendChild(l);L.appendChild(row)})}
     var hr=$('hero-rate');
     if(rating&&rating.total){hr.classList.add('show');$('hr-avg').textContent=rating.avg.toFixed(1);$('hr-cnt').textContent='· '+T('rc').replace('{n}',fmt(rating.total))}
@@ -248,6 +229,6 @@
   $('m-go').addEventListener('click',function(){closeM();var s=$('comments');if(s)s.scrollIntoView({behavior:'smooth'})});
 })();
 </script>
-<script src="comments.js?v=4"></script>
+<script src="comments.js?v=5"></script>
 </body>
 </html>
