@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://wsrv.nl https://media.valorant-api.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com https://api.github.com https://countapi.mileshilliard.com https://ntfy.sh https://valorant-api.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://wsrv.nl https://media.valorant-api.com https://www.gstatic.com; connect-src 'self' https://*.googleapis.com https://*.firebaseapp.com https://*.firebaseio.com https://api.github.com https://countapi.mileshilliard.com https://ntfy.sh https://valorant-api.com https://www.google.com https://www.recaptcha.net; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://www.recaptcha.net; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title id="valo-title">Valo Shop — شوب Valorant من موبايلك</title>
@@ -207,14 +207,8 @@
   fetch('https://api.github.com/repos/'+OWNER+'/releases?per_page=100').then(function(r){return r.json()}).then(function(rs){rels=Array.isArray(rs)?rs:[];render()}).catch(function(){});
   fetch('https://countapi.mileshilliard.com/api/v1/hit/valo-shop-mn-2026-app-visits').then(function(r){return r.json()}).then(function(d){st.v=Number(d.value);render()}).catch(function(){$('d-vis').textContent='—'});
 
-  // Rating summary for the hero (exact counts straight from Firestore)
-  (function(){
-    var base='https://firestore.googleapis.com/v1/projects/valo-shop-30ee1/databases/(default)/documents:runAggregationQuery?key=AIzaSyC5EssoHu3xyhwTnewgx4OdSbjBr_EnvMo';
-    Promise.all([1,2,3,4,5].map(function(n){
-      return fetch(base,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({structuredAggregationQuery:{aggregations:[{alias:'c',count:{}}],structuredQuery:{from:[{collectionId:'users'}],where:{fieldFilter:{field:{fieldPath:'rating'},op:'EQUAL',value:{integerValue:String(n)}}}}}})})
-        .then(function(r){return r.json()}).then(function(j){return Number(j[0].result.aggregateFields.c.integerValue)||0});
-    })).then(function(c){var t=c.reduce(function(a,b){return a+b},0),s=c.reduce(function(a,b,i){return a+b*(i+1)},0);rating={total:t,avg:t?s/t:0};render()}).catch(function(){});
-  })();
+  // Rating summary for the hero: comments.js loads the exact counts (with App Check) and announces them here
+  window.addEventListener('valo-rating',function(e){rating=e.detail;render()});
 
   // After a download tap: ask for a rating + comment (skipped if this device already commented or chose "later" this session)
   var modal=$('dl-modal');
@@ -229,6 +223,6 @@
   $('m-go').addEventListener('click',function(){closeM();var s=$('comments');if(s)s.scrollIntoView({behavior:'smooth'})});
 })();
 </script>
-<script src="comments.js?v=5"></script>
+<script src="comments.js?v=6"></script>
 </body>
 </html>
